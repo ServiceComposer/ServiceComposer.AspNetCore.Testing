@@ -19,13 +19,13 @@ namespace ServiceComposer.AspNetCore.Testing
         WebApplicationFactory<TEntryPoint>
         where TEntryPoint : class
     {
-        readonly Action<IServiceCollection> _configureServices;
-        readonly Action<IApplicationBuilder> _configure;
-        readonly Action<WebHostBuilderContext, IServiceCollection> _configureServicesWithWebHostBuilderContext;
-        readonly Action<WebHostBuilderContext, IApplicationBuilder> _configureWithWebHostBuilderContext;
+        readonly Action<IServiceCollection>? _configureServices;
+        readonly Action<IApplicationBuilder>? _configure;
+        readonly Action<WebHostBuilderContext, IServiceCollection>? _configureServicesWithWebHostBuilderContext;
+        readonly Action<WebHostBuilderContext, IApplicationBuilder>? _configureWithWebHostBuilderContext;
 
         public string Environment { get; set; } = Environments.Development;
-        public Action<IWebHostBuilder> BuilderCustomization { get; set; }
+        public Action<IWebHostBuilder>? BuilderCustomization { get; set; }
 
         public SelfContainedWebApplicationFactoryWithWebHost(Action<IServiceCollection> configureServices, Action<IApplicationBuilder> configure)
         {
