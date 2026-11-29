@@ -10,7 +10,7 @@ namespace ServiceComposer.AspNetCore.Testing
         where TStartup : class
     {
         public string Environment { get; set; } = Environments.Development;
-        public Action<IWebHostBuilder> BuilderCustomization { get; set; }
+        public Action<IWebHostBuilder>? BuilderCustomization { get; set; }
 
         protected override IHostBuilder CreateHostBuilder()
         {
