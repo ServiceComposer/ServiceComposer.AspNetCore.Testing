@@ -21,7 +21,7 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <MinVerMinimumMajorMinor>4.0</MinVerMinimumMajorMinor>
+        <MinVerMinimumMajorMinor>4.3</MinVerMinimumMajorMinor>
     </PropertyGroup>
 
     <ItemGroup>
