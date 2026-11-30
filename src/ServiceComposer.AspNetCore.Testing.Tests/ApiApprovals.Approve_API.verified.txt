@@ -5,6 +5,7 @@
     {
         public SelfContainedWebApplicationFactoryWithHost(System.Action<Microsoft.Extensions.DependencyInjection.IServiceCollection> configureServices, System.Action<Microsoft.AspNetCore.Builder.IApplicationBuilder> configure, string[]? args = null) { }
         public System.Action<Microsoft.Extensions.Hosting.IHostBuilder>? HostBuilderCustomization { get; set; }
+        public bool ReloadConfigurationOnChange { get; set; }
         public System.Action<Microsoft.AspNetCore.Hosting.IWebHostBuilder>? WebHostBuilderCustomization { get; set; }
         protected override Microsoft.Extensions.Hosting.IHostBuilder CreateHostBuilder() { }
     }
@@ -15,6 +16,7 @@
         public SelfContainedWebApplicationFactoryWithWebHost(System.Action<Microsoft.AspNetCore.Hosting.WebHostBuilderContext, Microsoft.Extensions.DependencyInjection.IServiceCollection> configureServices, System.Action<Microsoft.AspNetCore.Hosting.WebHostBuilderContext, Microsoft.AspNetCore.Builder.IApplicationBuilder> configure) { }
         public System.Action<Microsoft.AspNetCore.Hosting.IWebHostBuilder>? BuilderCustomization { get; set; }
         public string Environment { get; set; }
+        public bool ReloadConfigurationOnChange { get; set; }
         protected override void ConfigureWebHost(Microsoft.AspNetCore.Hosting.IWebHostBuilder builder) { }
         protected override Microsoft.Extensions.Hosting.IHostBuilder CreateHostBuilder() { }
     }
