@@ -27,6 +27,13 @@ namespace ServiceComposer.AspNetCore.Testing
         public string Environment { get; set; } = Environments.Development;
         public Action<IWebHostBuilder>? BuilderCustomization { get; set; }
 
+        /// <summary>
+        /// Whether the host reloads <c>appsettings.json</c> files when they change. Defaults to <c>false</c>,
+        /// so that test hosts don't create file watchers. Setting the <c>DOTNET_hostBuilder__reloadConfigOnChange</c>
+        /// environment variable to <c>true</c> enables reload for all factories.
+        /// </summary>
+        public bool ReloadConfigurationOnChange { get; set; }
+
         public SelfContainedWebApplicationFactoryWithWebHost(Action<IServiceCollection> configureServices, Action<IApplicationBuilder> configure)
         {
             _configureServices = configureServices;
@@ -42,6 +49,7 @@ namespace ServiceComposer.AspNetCore.Testing
         protected override IHostBuilder CreateHostBuilder()
         {
             return Host.CreateDefaultBuilder(Array.Empty<string>())
+                .ConfigureReloadOnChange(ReloadConfigurationOnChange)
                 .UseEnvironment(Environment)
                 .ConfigureWebHostDefaults(webBuilder =>
                 {
