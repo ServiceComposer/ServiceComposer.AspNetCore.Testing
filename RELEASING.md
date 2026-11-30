@@ -1,6 +1,6 @@
 # Releasing
 
-This repository follows the same release process as the other ServiceComposer repository: [ServiceComposer.AspNetCore](https://github.com/ServiceComposer/ServiceComposer.AspNetCore/blob/master/RELEASING.md).
+This repository follows the same release process as the other ServiceComposer repository: [ServiceComposer.AspNetCore](https://github.com/ServiceComposer/ServiceComposer.AspNetCore/blob/main/RELEASING.md).
 
 ## Branches and versions
 
